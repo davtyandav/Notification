@@ -1,0 +1,45 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: Notification
+  kafka:
+    bootstrap-servers: localhost:29092
+    properties:
+      schema.registry.url: http://localhost:8081
+    consumer:
+      group-id: notification-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+      properties:
+        specific.avro.reader: true
+  datasource:
+    url: jdbc:postgresql://localhost:5440/notification
+    username: david
+    password: 123456
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+kafka:
+  topic:
+    assignment: student-mentor-assigned
+    tuition-payment: tuition-payment-events
+mail:
+  host: smtp.gmail.com
+  port: 587
+  username: university.center2025@gmail.com
+  password: bczo nzqt ibfe pfyg
+  properties:
+    "[mail.smtp.auth]": true
+    "[mail.smtp.starttls.enable]": true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never

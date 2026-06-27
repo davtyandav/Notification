@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    ports:
+      - "5440:5432"
+    environment:
+      - POSTGRES_USER=david
+      - POSTGRES_PASSWORD=123456
+      - POSTGRES_DB=notification
+    healthcheck:
+      test: ["CMD-SHELL", "sh -c 'pg_isready -U david -d notification'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped

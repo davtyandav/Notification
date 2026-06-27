@@ -1,0 +1,24 @@
+{
+  "namespace": "com.kafka.avro",
+  "type": "record",
+  "name": "TuitionPaymentEvent",
+  "fields": [
+    { "name": "eventId", "type": "string" },
+    { "name": "eventType", "type": "string" },
+    { "name": "paymentId", "type": "long" },
+    { "name": "userId", "type": "long" },
+    { "name": "amount", "type": "string" },
+    { "name": "currency", "type": "string" },
+    { "name": "courseId", "type": ["null", "long"], "default": null },
+    { "name": "semester", "type": ["null", "string"], "default": null },
+    { "name": "failureReason", "type": ["null", "string"], "default": null },
+    { "name": "firstName", "type": ["null", "string"], "default": null },
+    { "name": "lastName", "type": ["null", "string"], "default": null },
+    { "name": "email", "type": ["null", "string"], "default": null },
+    { "name": "phone", "type": ["null", "string"], "default": null },
+    { "name": "courseName", "type": ["null", "string"], "default": null },
+    { "name": "description", "type": ["null", "string"], "default": null },
+    { "name": "occurredAt", "type": "long" },
+    { "name": "stage", "type": ["null", "int"], "default": null }
+  ]
+}
